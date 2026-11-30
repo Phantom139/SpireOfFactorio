@@ -133,28 +133,29 @@ public sealed class Engineer : PlaceholderCharacterModel
         {
             return;
         }
+        if (creature.Player.PlayerCombatState == null)
+        {
+            return;
+        }
         if (creature.Player.HasPower<HardenedSteelPower>())
         {
             passedBlockPercent += creature.GetPowerAmount<HardenedSteelPower>();
         }
         decimal passedBlock = decimal.Ceiling(amount * (passedBlockPercent / 100));
         BlockVar block = new BlockVar(passedBlock, ValueProp.Unpowered);
-        if (creature.Player.Character is Engineer)
+        // Loop into all constructs
+        var pets = creature.Player.PlayerCombatState.Pets;
+        if (pets != null)
         {
-            // Loop into all constructs
-            var pets = creature.Player.PlayerCombatState.Pets;
-            if (pets != null)
+            foreach (Creature pet in pets)
             {
-                foreach (Creature pet in pets)
+                if (pet.IsDead)
                 {
-                    if (pet.IsDead)
-                    {
-                        return;
-                    }
-                    if (pet.Monster is ConstructModel)
-                    {
-                        await CreatureCmd.GainBlock(pet, block, null, true);
-                    }
+                    return;
+                }
+                if (pet.Monster is ConstructModel)
+                {
+                    await CreatureCmd.GainBlock(pet, block, null, true);
                 }
             }
         }

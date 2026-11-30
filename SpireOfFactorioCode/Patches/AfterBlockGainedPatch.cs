@@ -17,10 +17,7 @@ public static class AfterBlockGainedPatch
         {
             if (creature.IsPlayer && !creature.IsDead)
             {
-                if (creature.Player.Character is Engineer e)
-                {
-                    __result = Engineer.AfterEngineerBlockGained(__result, combatState, creature, amount, props, cardSource);
-                }
+                __result = Engineer.AfterEngineerBlockGained(__result, combatState, creature, amount, props, cardSource);
             }
         }
     }
