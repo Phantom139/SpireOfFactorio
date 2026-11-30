@@ -79,6 +79,26 @@ public class PortableFissionReactor : SpireOfFactorioRelic
                 card,
                 null);
         }
+
+        // Get any remaining power cards in the player's hand, trigger that same number of draws
+        List<CardModel> powerCardsInHand = PileType.Hand
+            .GetPile(player)
+            .Cards
+            .Where(c => c.Type == CardType.Power)
+            .ToList();
+
+        foreach (CardModel card in powerCardsInHand)
+        {
+            await CardPileCmd.Add(card, PileType.Play);
+
+            await CardCmd.AutoPlay(
+                new BlockingPlayerChoiceContext(),
+                card,
+                null);
+
+            await CardPileCmd.Draw(new BlockingPlayerChoiceContext(), player);
+        }
+
     }
 
 }

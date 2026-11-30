@@ -36,35 +36,36 @@ public static class ConstructAddPatch
 public static class ConstructInteractablePatch
 {
     [HarmonyPrefix]
-    private static void Prefix(
-        NCreature __instance,
-        ref bool on,
-        bool ___interactionAllowedBecauseAlive)
+    private static void Prefix(NCreature __instance, ref bool on)
     {
         Creature construct = __instance.Entity;
 
-        if (___interactionAllowedBecauseAlive &&
-            construct.IsAlive &&
-            construct.Monster is ConstructModel &&
-            construct.PetOwner != null &&
-            construct.CombatState is ICombatState combatState)
+        // Retain the original construct eligibility checks.
+        if (!construct.IsAlive ||
+            construct.Monster is not ConstructModel ||
+            construct.PetOwner == null ||
+            construct.CombatState is not ICombatState combatState)
         {
-            Player? localPlayer = LocalContext.GetMe(combatState);
+            return;
+        }
 
-            if (localPlayer == null)
-                return;
+        Player? localPlayer = LocalContext.GetMe(combatState);
 
-            foreach (CombatSide side in Enum.GetValues<CombatSide>())
+        if (localPlayer == null)
+            return;
+
+        // Allow interaction if the local player and construct
+        // belong to the same combat side.
+        foreach (CombatSide side in Enum.GetValues<CombatSide>())
+        {
+            IReadOnlyList<Creature> creatures =
+                combatState.GetCreaturesOnSide(side);
+
+            if (creatures.Contains(localPlayer.Creature) &&
+                creatures.Contains(construct))
             {
-                IReadOnlyList<Creature> creatures =
-                    combatState.GetCreaturesOnSide(side);
-
-                if (creatures.Contains(localPlayer.Creature) &&
-                    creatures.Contains(construct))
-                {
-                    on = true;
-                    break;
-                }
+                on = true;
+                return;
             }
         }
     }

@@ -1,16 +1,10 @@
 ﻿using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Hooks;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.ValueProps;
 using SpireOfFactorio.Libraries.ConstructLib.Construct;
 using SpireOfFactorio.SpireOfFactorioCode;
 using System.Reflection;
 using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
 
 namespace SpireOfFactorio.Libraries.ConstructLib.Targeting.Patches;
 
@@ -29,45 +23,20 @@ public static class CreatureCmdDamagePatch
 
     private static MethodBase TargetMethod()
     {
-        MethodInfo damageMethod = AccessTools.Method(
-            typeof(CreatureCmd),
-            nameof(CreatureCmd.Damage),
-            new[]
-            {
-            typeof(PlayerChoiceContext),
-            typeof(IEnumerable<DamageTargetData>),
-            typeof(decimal),
-            typeof(ValueProp),
-            typeof(Creature),
-            typeof(CardModel),
-            typeof(CardPlay),
-            typeof(ModifyDamageHookType)
-            }
-        ) ?? throw new Exception(
-            "[CreatureCmdDamagePatch] Could not find Damage method."
-        );
-
-        AsyncStateMachineAttribute? asyncAttribute =
-            damageMethod.GetCustomAttribute<AsyncStateMachineAttribute>();
-
-        if (asyncAttribute == null)
-        {
-            throw new Exception(
-                "[CreatureCmdDamagePatch] Damage method has no async state machine."
+        MethodInfo? method = AccessTools.GetDeclaredMethods(typeof(CreatureCmd))
+            .SingleOrDefault(m =>
+                m.Name == "GetDamageResults" &&
+                m.GetParameters().Length == 8
             );
-        }
 
-        return AccessTools.Method(
-            asyncAttribute.StateMachineType,
-            "MoveNext"
-        ) ?? throw new Exception(
-            "[CreatureCmdDamagePatch] Could not find Damage MoveNext."
+        return method ?? throw new Exception(
+            "[CreatureCmdDamagePatch] Could not find GetDamageResults."
         );
     }
 
     [HarmonyTranspiler]
     private static IEnumerable<CodeInstruction> Transpiler(
-       IEnumerable<CodeInstruction> instructions)
+        IEnumerable<CodeInstruction> instructions)
     {
         var codes = new List<CodeInstruction>(instructions);
 
@@ -81,18 +50,27 @@ public static class CreatureCmdDamagePatch
             nameof(Creature.PetOwner)
         );
 
-        MethodInfo petOwnerCreatureGetter = AccessTools.PropertyGetter(
+        if (getBlockTarget == null || petOwnerGetter == null)
+        {
+            MainFile.Logger.Error(
+                "[CreatureCmdDamagePatch] Could not find required methods."
+            );
+
+            return codes;
+        }
+
+        MethodInfo? petOwnerCreatureGetter = AccessTools.PropertyGetter(
             petOwnerGetter.ReturnType,
             "Creature"
         );
 
-        if (getBlockTarget == null ||
-            petOwnerGetter == null ||
-            petOwnerCreatureGetter == null)
+        if (petOwnerCreatureGetter == null)
         {
-            throw new Exception(
-                "[CreatureCmdDamagePatch] Could not find required property/method getters."
+            MainFile.Logger.Error(
+                "[CreatureCmdDamagePatch] Could not find PetOwner.Creature getter."
             );
+
+            return codes;
         }
 
         int matches = 0;
@@ -102,7 +80,7 @@ public static class CreatureCmdDamagePatch
             if (!codes[i].Calls(petOwnerGetter))
                 continue;
 
-            // Find the Creature getter belonging to PetOwner.
+            // Locate PetOwner.Creature.
             int creatureGetterIndex = -1;
 
             for (int j = i + 1; j < Math.Min(i + 20, codes.Count); j++)
@@ -117,7 +95,7 @@ public static class CreatureCmdDamagePatch
             if (creatureGetterIndex == -1)
                 continue;
 
-            // Find the local store terminating the expression.
+            // Locate the local-variable store following the expression.
             int storeIndex = -1;
 
             for (int j = creatureGetterIndex + 1;
@@ -135,33 +113,35 @@ public static class CreatureCmdDamagePatch
                 continue;
 
             MainFile.Logger.Info(
-                $"[CreatureCmdDamagePatch] Found PetOwner target expression at IL[{i}]."
+                $"[CreatureCmdDamagePatch] Found Block target expression at IL[{i}]."
             );
 
             /*
-             * The original target is already on the evaluation stack
-             * immediately before the PetOwner getter.
+             * Original:
              *
-             * Replace:
+             *   target.PetOwner?.Creature ?? target
              *
-             *   originalTarget.PetOwner?.Creature ?? originalTarget
+             * Replacement:
              *
-             * With:
+             *   GetBlockTarget(target)
              *
-             *   GetBlockTarget(originalTarget)
-             *
-             * Keep the original stloc instruction.
+             * The target Creature is already on the evaluation stack
+             * before the PetOwner getter.
              */
 
-            var replacement = new CodeInstruction(
+            CodeInstruction replacement = new CodeInstruction(
                 OpCodes.Call,
                 getBlockTarget
             );
 
-            // Preserve any incoming labels and exception markers.
-            replacement.labels.AddRange(codes[i].labels);
-            replacement.blocks.AddRange(codes[i].blocks);
+            // Preserve labels and exception markers from the replaced instructions.
+            for (int j = i; j < storeIndex; j++)
+            {
+                replacement.labels.AddRange(codes[j].labels);
+                replacement.blocks.AddRange(codes[j].blocks);
+            }
 
+            // Remove the original expression, keeping the local store.
             codes.RemoveRange(i, storeIndex - i);
 
             codes.Insert(i, replacement);
@@ -172,15 +152,19 @@ public static class CreatureCmdDamagePatch
 
         if (matches != 1)
         {
-            throw new Exception(
-                $"[CreatureCmdDamagePatch] Expected exactly one target expression, found {matches}."
+            MainFile.Logger.Error(
+                $"[CreatureCmdDamagePatch] Expected exactly one target expression, found {matches}. " +
+                "Leaving original damage behavior unchanged."
             );
+
+            return codes;
         }
 
         MainFile.Logger.Info(
-            "[CreatureCmdDamagePatch] Successfully replaced Block target expression."
+            "[CreatureCmdDamagePatch] Successfully patched GetDamageResults."
         );
 
         return codes;
     }
+
 }

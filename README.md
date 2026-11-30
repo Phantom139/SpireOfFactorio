@@ -50,6 +50,14 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 	* Not sure what I would do for additional Factorio themed events, but it's a possibility  
 
 ### Changelog (Current)
+0.8.71 -> 0.8.72:
+* Bugfixes
+  * Addressed the Transpiler error associated with the v0.114 release
+  * Addressed the Harmony Patch error associated with the construct interaction from a changed function signature in v0.114 
+  * Power cards drawn to the player's hand on turn one will now also be auto-played by portable fission reactor.
+	* The player will draw cards equal to the number of played cards.
+	
+## Version History
 0.8.7 -> 0.8.71:
 * Bugfixes
   * Fixed the bug where Portable Fission Reactor was trying to play the power cards too soon, resulting in the relic not properly functioning
@@ -58,8 +66,7 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 	* This needs testing, but it should allow all construct interaction cards to now properly target allied constructs 
 * Misc:
   * Brought up ConstructLib to parity with the original MinionLib 
-	
-## Version History
+
 0.8.63 -> 0.8.7:
 * Bugfixes:
   * Fixed the localization string on The Fool version of Assembled Strike missing its extra effect
