@@ -12,7 +12,7 @@ public sealed class FissionReactor : EngineerCard
 
     //protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<FissionReactorPower>()];
 
-    public FissionReactor() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    public FissionReactor() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
 
     }

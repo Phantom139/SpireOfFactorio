@@ -13,7 +13,7 @@ public sealed class DischargeDefense : EngineerCard
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ShockPower>()];
 
-    public DischargeDefense() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+    public DischargeDefense() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
 
     }

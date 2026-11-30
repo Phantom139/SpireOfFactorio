@@ -26,7 +26,7 @@ public class TinkerersGamble : EngineerPotion
             return;
         }
 
-        int rng = base.Owner.PlayerRng.GetRng(PlayerRngType.Rewards).NextInt(8);
+        int rng = base.Owner.PlayerRng.GetRng(PlayerRngType.Rewards).NextInt(7);
         switch (rng)
         {
             case 0:
@@ -35,36 +35,31 @@ public class TinkerersGamble : EngineerPotion
                     );
                 break;
             case 1:
-                await EngineerCmd.AddConstruct<QualityGunTurret_Upgraded>(choiceContext, Owner, null,
-                    new ConstructCreationArgs(QualityGunTurret_Upgraded.spawnHP, Position: ConstructPosition.FrontAbove)
-                    );
-                break;
-            case 2:
                 await EngineerCmd.AddConstruct<LaserTurret_Upgraded>(choiceContext, Owner, null,
                     new ConstructCreationArgs(LaserTurret_Upgraded.spawnHP, Position: ConstructPosition.Front)
                     );
                 break;
-            case 3:
+            case 2:
                 await EngineerCmd.AddConstruct<FlamethrowerTurret_Upgraded>(choiceContext, Owner, null,
                     new ConstructCreationArgs(FlamethrowerTurret_Upgraded.spawnHP, Position: ConstructPosition.Below)
                     );
                 break;
-            case 4:
+            case 3:
                 await EngineerCmd.AddConstruct<Wall_Upgraded>(choiceContext, Owner, null,
                     new ConstructCreationArgs(Wall_Upgraded.spawnHP, Position: ConstructPosition.Front)
                     );
                 break;
-            case 5:
+            case 4:
                 await EngineerCmd.AddConstruct<TeslaTurret_Upgraded>(choiceContext, Owner, null,
                     new ConstructCreationArgs(TeslaTurret_Upgraded.spawnHP, Position: ConstructPosition.Above)
                     );
                 break;
-            case 6:
+            case 5:
                 await EngineerCmd.AddConstruct<Beacon_Upgraded>(choiceContext, Owner, null,
                     new ConstructCreationArgs(Beacon_Upgraded.spawnHP, Position: ConstructPosition.Behind)
                     );
                 break;
-            case 7:
+            case 6:
             default:
                 await EngineerCmd.AddConstruct<ArtilleryTurret_Upgraded>(choiceContext, Owner, null,
                     new ConstructCreationArgs(ArtilleryTurret_Upgraded.spawnHP, Position: ConstructPosition.BehindBelow)

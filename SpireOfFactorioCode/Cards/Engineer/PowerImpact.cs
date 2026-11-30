@@ -10,10 +10,10 @@ namespace SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 
 public sealed class PowerImpact : EngineerCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(13m, ValueProp.Move), new DynamicVar("PowerImpactBlockBuff", 1m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10m, ValueProp.Move), new DynamicVar("PowerImpactBlockBuff", 1m)];
 
     public PowerImpact()
-        : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+        : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
     }
 
@@ -33,7 +33,7 @@ public sealed class PowerImpact : EngineerCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(3m);
+        DynamicVars.Damage.UpgradeValueBy(2m);
         DynamicVars["PowerImpactBlockBuff"].UpgradeValueBy(1m);
     }
 }

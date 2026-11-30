@@ -36,6 +36,7 @@ public sealed class BigMiningDrillPower : SpireOfFactorioPower
             // Scan the energy and scrap cost on the extra card
             Decimal nEnergyCost;
             Decimal nScrapCost;
+            bool same_or_x = false;
 
             CardEnergyCost energyCost = extra.EnergyCost;
             var scrapCost = CustomResources<Scrap>.Cost(extra);
@@ -52,35 +53,43 @@ public sealed class BigMiningDrillPower : SpireOfFactorioPower
             {
                 if (scrapCost.CostsX)
                 {
-                    return;
+                    same_or_x = true;
                 }
                 nScrapCost = scrapCost.GetWithModifiers(CostModifiers.All);
             }
             // Ignore if X
             if (energyCost.CostsX)
             {
-                return;
+                same_or_x = true;
             }
             nEnergyCost = energyCost.GetWithModifiers(CostModifiers.All);
             // If both are equal, we skip
             if (nEnergyCost == nScrapCost)
             {
-                return;
+                same_or_x = true;
             }
             Flash();
-            if (nEnergyCost > nScrapCost)
+            if (same_or_x)
             {
-                // Energy > Scrap, Gain Scrap
-                Decimal scrapGain = Decimal.Ceiling(0.5m * nEnergyCost);
                 var scrap = CustomResources<Scrap>.Get(
                     Owner.Player.PlayerCombatState!);
-                scrap.ModifyAmount((int)scrapGain);
+                scrap.ModifyAmount(1);
+                await PlayerCmd.GainEnergy(1, Owner.Player);
             }
             else
             {
-                // Scrap > Energy, Gain Energy
-                Decimal energyGain = Decimal.Ceiling(0.5m * nScrapCost);
-                await PlayerCmd.GainEnergy(energyGain, Owner.Player);
+                if (nEnergyCost > nScrapCost)
+                {
+                    // Energy > Scrap, Gain Scrap
+                    var scrap = CustomResources<Scrap>.Get(
+                        Owner.Player.PlayerCombatState!);
+                    scrap.ModifyAmount(1);
+                }
+                else
+                {
+                    // Scrap > Energy, Gain Energy
+                    await PlayerCmd.GainEnergy(1, Owner.Player);
+                }
             }
 
         }

@@ -13,7 +13,7 @@ public sealed class EfficientPoweringNetwork : EngineerCard
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<OverloadPower>()];
 
-    public EfficientPoweringNetwork() : base(2, CardType.Power, CardRarity.Rare, TargetType.Self)
+    public EfficientPoweringNetwork() : base(1, CardType.Power, CardRarity.Rare, TargetType.Self)
     {
 
     }

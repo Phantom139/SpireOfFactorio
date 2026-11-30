@@ -15,38 +15,22 @@ public sealed class DefensivePerimeter : EngineerCard
     {
         get
         {
-            if (base.IsUpgraded)
-            {
-                return [SpireOfFactorio.SpireOfFactorioCode.Characters.Constructs.QualityGunTurret_Upgraded.GetHoverTip()];
-            }
-            else
-            {
-                return [SpireOfFactorio.SpireOfFactorioCode.Characters.Constructs.QualityGunTurret.GetHoverTip()];
-            }
+            return [SpireOfFactorio.SpireOfFactorioCode.Characters.Constructs.QualityGunTurret.GetHoverTip()];
         }
     }
 
+    public override int MaxUpgradeLevel => 999999999;
+
     public override IEnumerable<CardKeyword> CanonicalKeywords => [EngineerKeyWords.Construct];
 
-    public DefensivePerimeter() : base(2, CardType.Skill, CardRarity.Ancient, TargetType.Self)
+    public DefensivePerimeter() : base(1, CardType.Skill, CardRarity.Ancient, TargetType.Self)
     {
         CustomResources<Scrap>.SetCanonicalCost(this, 1);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card.IsUpgraded)
-        {
-            await EngineerCmd.AddConstruct<QualityGunTurret_Upgraded>(choiceContext, Owner, cardPlay, new ConstructCreationArgs(QualityGunTurret_Upgraded.spawnHP, Source: this, Position: ConstructPosition.Front));
-            await EngineerCmd.AddConstruct<QualityGunTurret_Upgraded>(choiceContext, Owner, cardPlay, new ConstructCreationArgs(QualityGunTurret_Upgraded.spawnHP, Source: this, Position: ConstructPosition.FrontAbove));
-            await EngineerCmd.AddConstruct<QualityGunTurret_Upgraded>(choiceContext, Owner, cardPlay, new ConstructCreationArgs(QualityGunTurret_Upgraded.spawnHP, Source: this, Position: ConstructPosition.FrontBelow));
-        }
-        else
-        {
-            await EngineerCmd.AddConstruct<Characters.Constructs.QualityGunTurret>(choiceContext, Owner, cardPlay, new ConstructCreationArgs(QualityGunTurret.spawnHP, Source: this, Position: ConstructPosition.Front));
-            await EngineerCmd.AddConstruct<Characters.Constructs.QualityGunTurret>(choiceContext, Owner, cardPlay, new ConstructCreationArgs(QualityGunTurret.spawnHP, Source: this, Position: ConstructPosition.FrontAbove));
-            await EngineerCmd.AddConstruct<Characters.Constructs.QualityGunTurret>(choiceContext, Owner, cardPlay, new ConstructCreationArgs(QualityGunTurret.spawnHP, Source: this, Position: ConstructPosition.FrontBelow));
-        }
+        await EngineerCmd.AddConstruct<Characters.Constructs.QualityGunTurret>(choiceContext, Owner, cardPlay, new ConstructCreationArgs(QualityGunTurret.BaseHp, Source: this, Position: ConstructPosition.Front));
     }
 
     protected override void OnUpgrade()

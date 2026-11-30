@@ -14,7 +14,7 @@ public sealed class FusionReactor : EngineerCard, ITomeCard
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<OverclockPower>(), HoverTipFactory.FromPower<OverloadPower>()];
 
-    public FusionReactor() : base(2, CardType.Power, CardRarity.Ancient, TargetType.Self)
+    public FusionReactor() : base(1, CardType.Power, CardRarity.Ancient, TargetType.Self)
     {
 
     }

@@ -5,8 +5,6 @@
   "SPIREOFFACTORIO-GUN_TURRET_UPGRADED.description": "At the end of your turn, fires on{StrikeCount:plural: a|} random enem{StrikeCount:plural:y|ies} {StrikeCount} time{StrikeCount:plural:|s} dealing {Damage} damage.",
   "SPIREOFFACTORIO-QUALITY_GUN_TURRET.title": "Quality Gun Turret Construct",
   "SPIREOFFACTORIO-QUALITY_GUN_TURRET.description": "At the end of your turn, fires on all enemies dealing {Damage} damage.",
-  "SPIREOFFACTORIO-QUALITY_GUN_TURRET_UPGRADED.title": "Quality Gun Turret+ Construct",
-  "SPIREOFFACTORIO-QUALITY_GUN_TURRET_UPGRADED.description": "At the end of your turn, fires on all enemies dealing {Damage} damage.",
   "SPIREOFFACTORIO-LASER_TURRET.title": "Laser Turret Construct",
   "SPIREOFFACTORIO-LASER_TURRET.description": "At the end of your turn, fires on the lowest health enemy, dealing {Damage} damage and applying {Scorch} [gold]Scorch[/gold].",
   "SPIREOFFACTORIO-LASER_TURRET_UPGRADED.title": "Laser Turret+ Construct",

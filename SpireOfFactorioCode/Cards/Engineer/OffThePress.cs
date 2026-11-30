@@ -13,7 +13,7 @@ public sealed class OffThePress : EngineerCard
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Logistics>()];
 
-    public OffThePress() : base(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public OffThePress() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
     }
 

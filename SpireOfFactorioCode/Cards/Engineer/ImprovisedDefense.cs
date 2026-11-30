@@ -14,7 +14,7 @@ public sealed class ImprovisedDefense : EngineerCard
     public override IEnumerable<CardKeyword> CanonicalKeywords => [EngineerKeyWords.Construct];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ImprovisedDefensePower>()];
 
-    public ImprovisedDefense() : base(2, CardType.Skill, CardRarity.Uncommon, ConstructTargetTypes.AnyConstructIOwn)
+    public ImprovisedDefense() : base(1, CardType.Skill, CardRarity.Uncommon, ConstructTargetTypes.AnyConstructIOwn)
     {
 
     }

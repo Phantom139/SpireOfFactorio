@@ -50,14 +50,48 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 	* Not sure what I would do for additional Factorio themed events, but it's a possibility  
 
 ### Changelog (Current)
+0.8.72 -> 0.8.8:
+* Bugfixes
+* Balance
+  * NOTE: The bulk of this balance pass is a character alignment to bring Engineer's energy costs in line with the other characters
+  * Adjustment: Big Mining Drill
+	* Changed: Draw one extra card, gain 1 energy if the scrap cost is higher and 1 scrap if the energy cost is higher. Gain one of each if the card has an X cost or equal costs.
+	* NOTE: Right now there are surprisingly few energy triggers out there and I want this power to be a bit more worth it.
+  * Adjustment / Rework: Defensive Perimeter
+	* Energy cost reduced from 2 > 1
+	* Behavior Changed: Construct a single Quality Gun Turret, this card can be upgraded any number of times.
+	* NOTE: In the spirit of the Dagger from the Hidden Waterfall event I wanted to try my hand at an infinitely upgrading construct card. Each level grants 5 more HP and 3 more damage. The turret no longer displays as + (I may change this later)
+  * Buff: Efficient Powering Network
+	* Energy cost reduced from 2 > 1
+	* NOTE: I will eventually get around to fixing Overload, this card should be in a good place at that point 
+  * Adjustment: Power Impact
+	* Energy cost reduced from 2 > 1
+	* Base damage reduced from 13 (16) to 10 (12)
+	* NOTE: Power impact is already a very strong card, so while reducing the energy cost, I feel like the power should come down a tiny little bit.
+  * Buff: Incinerate
+	* Energy cost reduced from 2 > 1
+	* NOTE: I always felt this cost was a bit too steep, and in this alignment update I want to try lowering it to see how it plays.
+  * Adjustment: Missile Launcher
+	* Energy cost reduced from 2 > 1
+	* Base damage reduced from 15 ( 18) to 12 ( 15)
+	* NOTE: Same as the above, just tweaking some numbers around.
+  * Buff: Off The Press
+	* Energy cost reduced from 2 > 1
+  * Buff: Discharge Defense
+	* Energy cost reduced from 2 > 1
+  * Buff: Improvised Defense
+	* Energy cost reduced from 2 > 1
+  * Buff: Fission Reactor / Fusion Reactor
+	* Energy cost reduced from 2 > 1
+	
+## Version History
 0.8.71 -> 0.8.72:
 * Bugfixes
   * Addressed the Transpiler error associated with the v0.114 release
   * Addressed the Harmony Patch error associated with the construct interaction from a changed function signature in v0.114 
   * Power cards drawn to the player's hand on turn one will now also be auto-played by portable fission reactor.
 	* The player will draw cards equal to the number of played cards.
-	
-## Version History
+
 0.8.7 -> 0.8.71:
 * Bugfixes
   * Fixed the bug where Portable Fission Reactor was trying to play the power cards too soon, resulting in the relic not properly functioning
@@ -972,6 +1006,7 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 =====
 ## Known Bugs
 
+* Overclock is currently not working for outgoing damage and buff application
 * The Wuppy Relic (And Wuppy Ally) causes block to stop being passed to constructs
 * Multiplayer Desyncs:
   * Recorded multiplayer desync when enemy turn began (Final boss - Queen) related to Power

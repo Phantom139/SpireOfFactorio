@@ -13,7 +13,7 @@ namespace SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 
 public sealed class MissileLauncher : EngineerCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(15m, ValueProp.Move), new DynamicVar("MissileStrikeBlockBuff", 25m), new DynamicVar("DexterityLossFromBlock", 1m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12m, ValueProp.Move), new DynamicVar("MissileStrikeBlockBuff", 25m), new DynamicVar("DexterityLossFromBlock", 1m)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<DexterityPower>()];
 
@@ -22,7 +22,7 @@ public sealed class MissileLauncher : EngineerCard
     //     The only difference between the starting Strike cards are portrait, attack vfx,
     //     and color.
     public MissileLauncher()
-        : base(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+        : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
     {
     }
 
