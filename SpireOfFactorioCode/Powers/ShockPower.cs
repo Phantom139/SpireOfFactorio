@@ -63,7 +63,7 @@ public sealed class ShockPower : SpireOfFactorioPower
 
     public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (power is not ShockPower)
+        if (power is not ShockPower || !ReferenceEquals(this, power))
         {
             return Task.CompletedTask;
         }
@@ -75,8 +75,6 @@ public sealed class ShockPower : SpireOfFactorioPower
         decimal percentNow = ((decimal)base.Amount / (decimal)factor) * 100m;
 
         DynamicVars["StunPercent"].UpgradeValueBy(percentNow - percentBefore);
-
-        MainFile.Logger.Info($"[ShockPower] Value changes to {base.Amount} from {stacksBefore} [Delta: {amount}]. Percent change: {percentBefore} to {percentNow}, calling UpgradeValueBy with {percentNow - percentBefore}");
 
         return Task.CompletedTask;
     }
@@ -149,7 +147,7 @@ public sealed class ShockPower : SpireOfFactorioPower
             int roll = Owner.Monster.RunRng.MonsterAi.NextInt(100 + factor);
 
             MainFile.Logger.Info(
-                $"[ShockPower] {Owner.Name} [{Amount}], Rolled {roll}");
+                $"[ShockPower] {Owner.Name} [{Amount}], Rolled {roll}: {(base.Amount >= roll ? "Stunned" : "No Stun")}");
 
             if (base.Amount >= roll)
             {

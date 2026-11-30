@@ -21,6 +21,8 @@ General gist, yes I know there are a few Factorio themed mods already out there,
   * As StS2 continues, I will likely be able to integrate what Engineer currently has into the toolkit to keep him up to date and in line with the characters 
 
 ### 0.9+
+* Construct UI
+  * Add a UI element to the HUD to show the player's current construct count relative to their limit
 * Art 2.0 
   * Re-do Engineer Character / Constructs to use pure 3D models instead of rendered 2D "effects"
   * Possibly make card art of my own instead of just all AI?
@@ -55,6 +57,9 @@ General gist, yes I know there are a few Factorio themed mods already out there,
   * All versions prior to this release will now have their patch notes saved in VERSION_HISTORY.md
 * Bugfixes
   * All characters may now pass block to constructs (Will help with the multiplayer construct cards)
+  * Fixed the bug where having the Wuppy ally dead on the field would prevent block from being passed to constructs 
+  * Fixed the bug that prevented Overload from properly applying when Overclock constructs perform an action 
+  * Fixed the UI bug on the Shock Power showing an incorrect stun chance percent when fighting multiple enemies 
 * Balance
   * NOTE: The bulk of this balance pass is a character alignment to bring Engineer's energy costs in line with the other characters
   * Adjustment: Big Mining Drill
@@ -63,7 +68,8 @@ General gist, yes I know there are a few Factorio themed mods already out there,
   * Adjustment / Rework: Defensive Perimeter
 	* Energy cost reduced from 2 > 1
 	* Behavior Changed: Construct a single Quality Gun Turret, this card can be upgraded any number of times.
-	* NOTE: In the spirit of the Dagger from the Hidden Waterfall event I wanted to try my hand at an infinitely upgrading construct card. Each level grants 5 more HP and 3 more damage. The turret no longer displays as + (I may change this later)
+	* NOTE: In the spirit of the Dagger from the Hidden Waterfall event I wanted to try my hand at an infinitely upgrading construct card. Each level grants 5 more HP and 3 more damage. 
+	  * As of right now, the construct itself does not display the level on it. I may change this in the future. 
   * Buff: Efficient Powering Network
 	* Energy cost reduced from 2 > 1
 	* NOTE: I will eventually get around to fixing Overload, this card should be in a good place at that point 
@@ -86,13 +92,16 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 	* Energy cost reduced from 2 > 1
   * Buff: Fission Reactor / Fusion Reactor
 	* Energy cost reduced from 2 > 1
+  * Nerf: Slow Grenade
+	* Strength and Dexterity loss changed from 2 (3) to 1 (2)
+	* NOTE: As hilarious as it was having the Knowledge Demon doing zero damage due to having a Replay 6 Slow Grenade, I think we can all agree that this needed to be changed ;)
+  * Buff: Forge Form
+	* The scrap play counter no longer resets each turn.
+	* NOTE: Sometimes it can be hard to play 3 scrap in a single turn, so this will now make it a bit easier to trigger the effects of Forge Form.
 
 =====
 ## Known Bugs
 
-* Overclock is currently not working for outgoing damage and buff application
-* The Wuppy Relic (And Wuppy Ally) causes block to stop being passed to constructs
+* Overclock sometimes fails to edit damage and buff values
 * Multiplayer Desyncs:
   * Recorded multiplayer desync when enemy turn began (Final boss - Queen) related to Power
-* Overload is not properly applying to the player when an Overclock construct performs an action
-* The shock display percentage is incorrect when multiple enemies are shocked at once

@@ -151,7 +151,8 @@ public sealed class Engineer : PlaceholderCharacterModel
             {
                 if (pet.IsDead)
                 {
-                    return;
+                    // Skip this pet
+                    continue;
                 }
                 if (pet.Monster is ConstructModel)
                 {

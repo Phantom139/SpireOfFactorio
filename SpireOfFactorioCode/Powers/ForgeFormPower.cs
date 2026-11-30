@@ -1,9 +1,6 @@
 ﻿using BaseLib.Abstracts;
-using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Extensions;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -44,39 +41,6 @@ public sealed class ForgeFormPower : SpireOfFactorioPower
         }
     }
 
-    private bool _firedThisTurn = false;
-
-    [SavedProperty]
-    public bool FiredThisTurn
-    {
-        get
-        {
-            return _firedThisTurn;
-        }
-        set
-        {
-            AssertMutable();
-            _firedThisTurn = value;
-        }
-    }
-
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
-    {
-        if (player != base.Owner.Player)
-        {
-            return;
-        }
-        ScrapSpent = 0;
-    }
-
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
-    {
-        if (side == CombatSide.Player)
-        {
-            FiredThisTurn = false;
-        }
-    }
-
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (!Owner.IsPlayer)
@@ -95,18 +59,15 @@ public sealed class ForgeFormPower : SpireOfFactorioPower
         ScrapSpent += scrapCost.GetWithModifiers(CostModifiers.All);
         if (ScrapSpent >= 3)
         {
-            if (!FiredThisTurn)
+            Flash();
+            //List<CardModel> exhaustedCards = PileType.Exhaust.GetPile(Owner.Player).Cards.ToList();
+            IEnumerable<CardModel> enumerable = PileType.Exhaust.GetPile(Owner.Player).Cards.TakeRandom(1, Owner.Player.RunState.Rng.CombatCardSelection);
+            CardModel card = enumerable.FirstOrDefault();
+            if (card != null)
             {
-                Flash();
-                //List<CardModel> exhaustedCards = PileType.Exhaust.GetPile(Owner.Player).Cards.ToList();
-                IEnumerable<CardModel> enumerable = PileType.Exhaust.GetPile(Owner.Player).Cards.TakeRandom(1, Owner.Player.RunState.Rng.CombatCardSelection);
-                CardModel card = enumerable.FirstOrDefault();
-                if (card != null)
-                {
-                    await CardCmd.AutoPlay(choiceContext, card, null);
-                    await CardCmd.Exhaust(choiceContext, card, false, true);
-                    FiredThisTurn = true;
-                }
+                await CardCmd.AutoPlay(choiceContext, card, null);
+                await CardCmd.Exhaust(choiceContext, card, false, true);
+                ScrapSpent = 0;
             }
         }
     }

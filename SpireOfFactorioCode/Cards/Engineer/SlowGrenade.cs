@@ -13,7 +13,7 @@ namespace SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 
 public sealed class SlowGrenade : EngineerCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(2m), new PowerVar<DexterityPower>(2m), new PowerVar<ShockPower>("Shock", 10m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1m), new PowerVar<DexterityPower>(1m), new PowerVar<ShockPower>("Shock", 10m)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<ShockPower>()];
 
     public SlowGrenade()

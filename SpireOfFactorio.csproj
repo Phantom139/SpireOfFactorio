@@ -60,6 +60,7 @@
         <None Include="project.godot" />
         <None Include="Libraries\ConstructLib\README.md" />
         <None Include="Libraries\TimelineLib\README.md" />
+        <None Include="VERSION_HISTORY.md" />
         <None Include="SpireOfFactorio/**" />
     </ItemGroup>
 

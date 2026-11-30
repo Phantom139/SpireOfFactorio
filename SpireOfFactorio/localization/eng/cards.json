@@ -162,6 +162,6 @@
   "SPIREOFFACTORIO-OVERHEAT.title": "Overheat",
   "SPIREOFFACTORIO-OVERHEAT.description": "Deal {Damage:diff()} damage and apply {ScorchEnemies} [gold]Scorch[/gold] to all enemies. Apply {ScorchSelf} [gold]Scorch[/gold] to yourself.",
   "SPIREOFFACTORIO-FORGE_FORM.title": "Forge Form",
-  "SPIREOFFACTORIO-FORGE_FORM.description": "Select a card in your hand and [gold]Exhaust[/gold] it. Whenever you spend {Scrap:scrapIcons(3)} in a turn, play a random card from your exhaust pile.",
+  "SPIREOFFACTORIO-FORGE_FORM.description": "Select a card in your hand and [gold]Exhaust[/gold] it. For each {Scrap:scrapIcons(3)} spent, play a random card from your exhaust pile.",
   "SPIREOFFACTORIO-FORGE_FORM.selectionScreenPrompt": "Select {ExhaustCount} card to [gold]Exhaust[/gold]."
 }

@@ -7,7 +7,6 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using SpireOfFactorio.SpireOfFactorioCode.Characters;
 using SpireOfFactorio.SpireOfFactorioCode.Util;
 
 namespace SpireOfFactorio.SpireOfFactorioCode.Powers;
@@ -78,28 +77,6 @@ public sealed class OverloadPower : SpireOfFactorioPower
             {
                 Decimal reduction = decimal.Floor(Amount * 0.5m);
                 await PowerCmd.ModifyAmount(choiceContext, this, reduction, null, null);
-            }
-        }
-    }
-
-    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
-    {
-        if (side == CombatSide.Player)
-        {
-            foreach (Creature creature in participants)
-            {
-                if (creature.IsPlayer)
-                {
-                    if (creature.Player.PlayerCombatState == null)
-                    {
-                        continue;
-                    }
-                    if (EngineerCombatState.PendingOverload[creature.Player.PlayerCombatState] > 0)
-                    {
-                        await PowerCmd.Apply<OverloadPower>(choiceContext, creature, EngineerCombatState.PendingOverload[creature.Player.PlayerCombatState], null, null);
-                        EngineerCombatState.PendingOverload[creature.Player.PlayerCombatState] = 0;
-                    }
-                }
             }
         }
     }
