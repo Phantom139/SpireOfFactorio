@@ -972,6 +972,7 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 =====
 ## Known Bugs
 
+* The Wuppy Relic (And Wuppy Ally) causes block to stop being passed to constructs
 * Multiplayer Desyncs:
   * Recorded multiplayer desync when enemy turn began (Final boss - Queen) related to Power
 * Overload is not properly applying to the player when an Overclock construct performs an action
