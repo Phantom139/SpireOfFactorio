@@ -1,10 +1,13 @@
-﻿using MegaCrit.Sts2.Core.Commands;
+﻿using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
+using MegaCrit.Sts2.Core.Saves.Runs;
 
 namespace SpireOfFactorio.SpireOfFactorioCode.Powers;
 
@@ -20,6 +23,23 @@ public sealed class DeeperResearchPower : SpireOfFactorioPower
 
     public override PowerStackType StackType => PowerStackType.Single;
 
+    private bool _otherPlayerTriggered = false;
+
+    [SavedProperty]
+    public bool OtherPlayerTriggered
+    {
+        get
+        {
+            return _otherPlayerTriggered;
+        }
+        set
+        {
+            AssertMutable();
+            _otherPlayerTriggered = value;
+            InvokeDisplayAmountChanged();
+        }
+    }
+
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         if (!base.Owner.IsPlayer)
@@ -31,11 +51,28 @@ public sealed class DeeperResearchPower : SpireOfFactorioPower
             // Remove generated "colorless" cards (e.g., Shiv, Sovereign Blade, Soul) [Internally these are "token" rarity cards]
             if (cardPlay.Card.Rarity != CardRarity.Token)
             {
-                List<CardModel> cards = CardFactory.GetDistinctForCombat(base.Owner.Player, ModelDb.CardPool<ColorlessCardPool>().GetUnlockedCards(base.Owner.Player.UnlockState, base.Owner.Player.RunState.CardMultiplayerConstraint), base.Amount, base.Owner.Player.RunState.Rng.CombatCardGeneration).ToList();
+                if (cardPlay.Card.Owner != base.Owner.Player)
+                {
+                    if (OtherPlayerTriggered)
+                    {
+                        return;
+                    }
+                    OtherPlayerTriggered = true;
+                }
+                List<CardModel> cards = CardFactory.GetDistinctForCombat(base.Owner.Player, ModelDb.CardPool<ColorlessCardPool>().GetUnlockedCards(base.Owner.Player.UnlockState, base.Owner.Player.RunState.CardMultiplayerConstraint), 1, base.Owner.Player.RunState.Rng.CombatCardGeneration).ToList();
                 await CardPileCmd.AddGeneratedCardsToCombat(cards, PileType.Hand, base.Owner.Player);
                 Flash();
             }
         }
+    }
+
+    public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    {
+        if (side == CombatSide.Player)
+        {
+            OtherPlayerTriggered = false;
+        }
+        return Task.CompletedTask;
     }
 
 }

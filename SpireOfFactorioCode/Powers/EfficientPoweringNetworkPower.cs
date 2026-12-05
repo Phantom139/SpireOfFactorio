@@ -19,21 +19,26 @@ public sealed class EfficientPoweringNetworkPower : SpireOfFactorioPower
 
     public override PowerStackType StackType => PowerStackType.Counter;
 
-
-    public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
+    public override async Task AfterSideTurnStart(CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
         if (side == Owner.Side)
         {
+            int available_reduction = Amount;
             // 
             if (EngineerCombatState.PendingOverload[Owner.Player.PlayerCombatState] > 0)
             {
-                // If we're pending more overload, queue a short wait to make sure it gets applied first.
-                await Cmd.Wait(0.05f);
+                // If we're pending more overload, deduct it from the available amount.
+                EngineerCombatState.PendingOverload[Owner.Player.PlayerCombatState] -= available_reduction;
+                if (EngineerCombatState.PendingOverload[Owner.Player.PlayerCombatState] < 0)
+                {
+                    available_reduction = -EngineerCombatState.PendingOverload[Owner.Player.PlayerCombatState];
+                    EngineerCombatState.PendingOverload[Owner.Player.PlayerCombatState] = 0;
+                }
             }
-
+            // If there is still any overload left, strike it from the avaiable quota
             if (Owner.HasPower<OverloadPower>())
             {
-                await PowerCmd.ModifyAmount(choiceContext, Owner.GetPower<OverloadPower>(), -Amount, null, null);
+                await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), Owner.GetPower<OverloadPower>(), -available_reduction, null, null);
                 Flash();
             }
         }

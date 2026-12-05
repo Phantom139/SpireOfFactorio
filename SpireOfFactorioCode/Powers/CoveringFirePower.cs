@@ -30,6 +30,14 @@ public sealed class CoveringFirePower : SpireOfFactorioPower
             {
                 return;
             }
+            if (!base.Owner.IsPlayer)
+            {
+                return;
+            }
+            if (construct.Creature.PetOwner != base.Owner.Player)
+            {
+                return;
+            }
             decimal TotalDamage = (command.Results.SelectMany(hit => hit).Sum(result => result.TotalDamage));
             decimal BlockToPass = decimal.Ceiling(TotalDamage * ((decimal)base.Amount / 100));
             await CreatureCmd.GainBlock(construct.Creature.PetOwner.Creature, BlockToPass, ValueProp.Move, null);

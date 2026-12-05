@@ -1,4 +1,50 @@
 ## Version History
+0.8.72 -> 0.8.8:
+* Note
+  * All versions prior to this release will now have their patch notes saved in VERSION_HISTORY.md
+* Bugfixes
+  * All characters may now pass block to constructs (Will help with the multiplayer construct cards)
+  * Fixed the bug where having the Wuppy ally dead on the field would prevent block from being passed to constructs 
+  * Fixed the bug that prevented Overload from properly applying when Overclock constructs perform an action 
+  * Fixed the UI bug on the Shock Power showing an incorrect stun chance percent when fighting multiple enemies 
+* Balance
+  * NOTE: The bulk of this balance pass is a character alignment to bring Engineer's energy costs in line with the other characters
+  * Adjustment: Big Mining Drill
+	* Changed: Draw one extra card, gain 1 energy if the scrap cost is higher and 1 scrap if the energy cost is higher. Gain one of each if the card has an X cost or equal costs.
+	* NOTE: Right now there are surprisingly few energy triggers out there and I want this power to be a bit more worth it.
+  * Adjustment / Rework: Defensive Perimeter
+	* Energy cost reduced from 2 > 1
+	* Behavior Changed: Construct a single Quality Gun Turret, this card can be upgraded any number of times.
+	* NOTE: In the spirit of the Dagger from the Hidden Waterfall event I wanted to try my hand at an infinitely upgrading construct card. Each level grants 5 more HP and 3 more damage. 
+	  * As of right now, the construct itself does not display the level on it. I may change this in the future. 
+  * Buff: Efficient Powering Network
+	* Energy cost reduced from 2 > 1
+  * Adjustment: Power Impact
+	* Energy cost reduced from 2 > 1
+	* Base damage reduced from 13 (16) to 10 (12)
+	* NOTE: Power impact is already a very strong card, so while reducing the energy cost, I feel like the power should come down a tiny little bit.
+  * Buff: Incinerate
+	* Energy cost reduced from 2 > 1
+	* NOTE: I always felt this cost was a bit too steep, and in this alignment update I want to try lowering it to see how it plays.
+  * Adjustment: Missile Launcher
+	* Energy cost reduced from 2 > 1
+	* Base damage reduced from 15 ( 18) to 12 ( 15)
+	* NOTE: Same as the above, just tweaking some numbers around.
+  * Buff: Off The Press
+	* Energy cost reduced from 2 > 1
+  * Buff: Discharge Defense
+	* Energy cost reduced from 2 > 1
+  * Buff: Improvised Defense
+	* Energy cost reduced from 2 > 1
+  * Buff: Fission Reactor / Fusion Reactor
+	* Energy cost reduced from 2 > 1
+  * Nerf: Slow Grenade
+	* Strength and Dexterity loss changed from 2 (3) to 1 (2)
+	* NOTE: As hilarious as it was having the Knowledge Demon doing zero damage due to having a Replay 6 Slow Grenade, I think we can all agree that this needed to be changed ;)
+  * Buff: Forge Form
+	* The scrap play counter no longer resets each turn.
+	* NOTE: Sometimes it can be hard to play 3 scrap in a single turn, so this will now make it a bit easier to trigger the effects of Forge Form.
+
 0.8.71 -> 0.8.72:
 * Bugfixes
   * Addressed the Transpiler error associated with the v0.114 release
