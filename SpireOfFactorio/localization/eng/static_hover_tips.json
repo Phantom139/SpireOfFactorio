@@ -30,5 +30,5 @@
   "SPIREOFFACTORIO-TESLA_TURRET_UPGRADED.title": "Tesla Turret+ Construct",
   "SPIREOFFACTORIO-TESLA_TURRET_UPGRADED.description": "At the end of your turn, fires on a random enemy, dealing {Damage} damage and applying {Shock} [gold]Shock[/gold].",
   "SPIREOFFACTORIO-SCRAP_COUNT.title": "Scrap",
-  "SPIREOFFACTORIO-SCRAP_COUNT.description": "Your current {Scrap:scrapIcons(1)}. Engineer cards may require {Scrap:scrapIcons(1)} to play."
+  "SPIREOFFACTORIO-SCRAP_COUNT.description": "Your current {singleScrapIcon}. Engineer cards may require {singleScrapIcon} to play."
 }

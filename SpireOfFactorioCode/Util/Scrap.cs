@@ -25,6 +25,7 @@ public sealed class Scrap : BasicCustomResource
     // Preserve the existing custom tooltip and localization.
     public override HoverTip? MakeTip()
     {
+        string ScrapIconSprite = "[img]res://SpireOfFactorio/images/charui/text_scrap.png[/img]";
         LocString title = new(
             "static_hover_tips",
             "SPIREOFFACTORIO-SCRAP_COUNT.title");
@@ -33,8 +34,7 @@ public sealed class Scrap : BasicCustomResource
             "static_hover_tips",
             "SPIREOFFACTORIO-SCRAP_COUNT.description");
 
-        description.Add("Scrap", Amount);
-
+        description.Add("singleScrapIcon", ScrapIconSprite);
         return new HoverTip(title, description);
     }
 }
