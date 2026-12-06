@@ -1,13 +1,4 @@
-﻿using BaseLib.Abstracts;
-using Godot;
-using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.HoverTips;
-using MegaCrit.Sts2.Core.Localization;
-using MegaCrit.Sts2.Core.Nodes.Combat;
-using MegaCrit.Sts2.Core.Nodes.HoverTips;
-using SpireOfFactorio.SpireOfFactorioCode.Characters;
-using SpireOfFactorio.SpireOfFactorioCode.Util;
-
+﻿/**
 namespace SpireOfFactorio.SpireOfFactorioCode.UI
 {
     public partial class EngineerScrapCounter : Control
@@ -244,3 +235,4 @@ namespace SpireOfFactorio.SpireOfFactorioCode.UI
 
     }
 }
+**/

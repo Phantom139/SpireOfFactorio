@@ -1,4 +1,19 @@
 ## Version History
+0.8.8 -> 0.8.81
+* Bugfixes
+  * Fixed the bug where Deeper Research could generate multiple colorless cards per activation. 
+  * Fixed the bug where the Covering Fire power effects were uninentionally passing on to other players. 
+  * Adjusted Efficient Powering Network to now trigger after Overload is applied at the start of a turn. 
+* New Content:
+  * UI
+	* Reworked most of the current power icons
+	* Replaced the scrap icon with a more unique variant to not be a direct Factorio clone
+* Balance:
+  * Adjustment: Deeper Research
+	* When playing in multiplayer, only the first colorless card played each turn by another player will trigger the effect.
+	* The original behavior will remain unchanged afterwards (Any non-token colorless cards you play will generate a card)
+	* NOTE: Our prior run with two players with this power was looping an absolutely ridiculous amount of colorless cards (See 80+ cards in the discard pile)
+
 0.8.72 -> 0.8.8:
 * Note
   * All versions prior to this release will now have their patch notes saved in VERSION_HISTORY.md

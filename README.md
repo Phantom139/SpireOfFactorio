@@ -52,20 +52,12 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 	* Not sure what I would do for additional Factorio themed events, but it's a possibility  
 
 ### Changelog (Current)
-0.8.8 -> 0.8.81
-* Bugfixes
-  * Fixed the bug where Deeper Research could generate multiple colorless cards per activation. 
-  * Fixed the bug where the Covering Fire power effects were uninentionally passing on to other players. 
-  * Adjusted Efficient Powering Network to now trigger after Overload is applied at the start of a turn. 
-* New Content:
-  * UI
-	* Reworked most of the current power icons
-	* Replaced the scrap icon with a more unique variant to not be a direct Factorio clone
-* Balance:
-  * Adjustment: Deeper Research
-	* When playing in multiplayer, only the first colorless card played each turn by another player will trigger the effect.
-	* The original behavior will remain unchanged afterwards (Any non-token colorless cards you play will generate a card)
-	* NOTE: Our prior run with two players with this power was looping an absolutely ridiculous amount of colorless cards (See 80+ cards in the discard pile)
+0.8.81 -> 0.8.82
+* Misc
+  * Raised BaseLib requirement to 3.4.9 
+* UI
+  * Adjusted the scrap icon on cards to use the larger resolution image so it appears clearer 
+  * Adjusted the Scrap Counter UI to use the built in BaseLib tools rather than the older custom version I had before 
 
 =====
 ## Known Bugs

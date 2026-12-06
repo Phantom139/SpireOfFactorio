@@ -13,7 +13,6 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
 using SpireOfFactorio.Libraries.ConstructLib.Commands;
@@ -23,7 +22,6 @@ using SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 using SpireOfFactorio.SpireOfFactorioCode.Extensions;
 using SpireOfFactorio.SpireOfFactorioCode.Powers;
 using SpireOfFactorio.SpireOfFactorioCode.Relics;
-using SpireOfFactorio.SpireOfFactorioCode.UI;
 
 namespace SpireOfFactorio.SpireOfFactorioCode.Characters;
 
@@ -90,6 +88,7 @@ public sealed class Engineer : PlaceholderCharacterModel
     public override string? CustomArmScissorsTexturePath =>
         "res://SpireOfFactorio/images/charui/engineer_hand_scissors.png";
 
+    /**
     public static readonly AddedNode<NEnergyCounter, EngineerScrapCounter> ScrapCounterNode =
         new(parent =>
         {
@@ -115,6 +114,7 @@ public sealed class Engineer : PlaceholderCharacterModel
             return counter;
 
         });
+    **/
 
     public static async Task AfterEngineerBlockGained(Task originalTask, ICombatState combatState, Creature creature, decimal amount, ValueProp props, CardModel? cardSource)
     {
