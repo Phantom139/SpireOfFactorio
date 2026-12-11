@@ -8,7 +8,7 @@ namespace SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 
 public sealed class ElectricFurnace : EngineerCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Scrap", 4m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DynamicVar("Scrap", 3m)];
 
     public ElectricFurnace() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
     {
@@ -25,7 +25,7 @@ public sealed class ElectricFurnace : EngineerCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars["Scrap"].UpgradeValueBy(3m);
+        DynamicVars["Scrap"].UpgradeValueBy(2m);
     }
 
 }

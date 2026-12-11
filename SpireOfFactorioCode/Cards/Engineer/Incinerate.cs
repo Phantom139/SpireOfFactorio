@@ -1,6 +1,5 @@
 ﻿using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -26,12 +25,13 @@ public sealed class Incinerate : EngineerCard
     {
         ArgumentNullException.ThrowIfNull(cardPlay.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
+        await PowerCmd.Apply<ScorchPower>(choiceContext, cardPlay.Target, base.DynamicVars["Scorch"].BaseValue, base.Owner.Creature, this);
         NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NGroundFireVfx.Create(cardPlay.Target));
         SfxCmd.Play("event:/sfx/characters/attack_fire");
-        foreach (Creature hittableEnemy in base.CombatState.HittableEnemies)
-        {
-            await PowerCmd.Apply<ScorchPower>(choiceContext, hittableEnemy, base.DynamicVars["Scorch"].BaseValue, base.Owner.Creature, this);
-        }
+        //foreach (Creature hittableEnemy in base.CombatState.HittableEnemies)
+        //{
+        //    await PowerCmd.Apply<ScorchPower>(choiceContext, hittableEnemy, base.DynamicVars["Scorch"].BaseValue, base.Owner.Creature, this);
+        //}
     }
 
     protected override void OnUpgrade()

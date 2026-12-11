@@ -20,8 +20,8 @@ public sealed class TeslaTurret_Upgraded : CustomConstructModel
 
     public static int spawnHP = 30;
 
-    public static int damage = 20;
-    public static int shock = 35;
+    public static int damage = 15;
+    public static int shock = 45;
 
     public override ConstructActionPhase ActionPhase => ConstructActionPhase.AfterPlayerTurn;
     public override string CustomVisualPath => "res://SpireOfFactorio/scenes/creature_visuals/tesla_turret.tscn";

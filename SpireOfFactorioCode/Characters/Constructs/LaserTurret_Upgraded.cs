@@ -21,7 +21,7 @@ public sealed class LaserTurret_Upgraded : CustomConstructModel
     public static int spawnHP = 35;
 
     public static int damage = 13;
-    public static int scorch = 5;
+    public static int scorch = 3;
 
     public override ConstructActionPhase ActionPhase => ConstructActionPhase.AfterPlayerTurn;
     public override string CustomVisualPath => "res://SpireOfFactorio/scenes/creature_visuals/laser_turret.tscn";

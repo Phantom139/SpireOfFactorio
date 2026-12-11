@@ -1,4 +1,11 @@
 ## Version History
+0.8.81 -> 0.8.82
+* Misc
+  * Raised BaseLib requirement to 3.4.9 
+* UI
+  * Adjusted the scrap icon on cards to use the larger resolution image so it appears clearer 
+  * Adjusted the Scrap Counter UI to use the built in BaseLib tools rather than the older custom version I had before 
+
 0.8.8 -> 0.8.81
 * Bugfixes
   * Fixed the bug where Deeper Research could generate multiple colorless cards per activation. 

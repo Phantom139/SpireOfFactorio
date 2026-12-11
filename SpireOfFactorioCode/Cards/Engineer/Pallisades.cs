@@ -2,18 +2,22 @@
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
-using MegaCrit.Sts2.Core.Models.Powers;
-using MegaCrit.Sts2.Core.ValueProps;
+using SpireOfFactorio.SpireOfFactorioCode.Powers;
 using SpireOfFactorio.SpireOfFactorioCode.Util;
 
 namespace SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 
 public sealed class Pallisades : EngineerCard
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7m, ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TitaniumPower>("Titanium", 1m)];
 
-    public override bool GainsBlock => true;
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<TitaniumPower>()];
+
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+
+    //public override bool GainsBlock => true;
 
     public Pallisades()
         : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.None)
@@ -33,13 +37,15 @@ public sealed class Pallisades : EngineerCard
         }
         int xValue = scrapCost.ResolveXValue();
         decimal blockGained = xValue * DynamicVars.Block.BaseValue;
-        decimal blockNextTurn = decimal.Ceiling(blockGained / 2);
-        await CreatureCmd.GainBlock(base.Owner.Creature, blockGained, ValueProp.Move, cardPlay);
-        await PowerCmd.Apply<BlockNextTurnPower>(choiceContext, base.Owner.Creature, blockNextTurn, base.Owner.Creature, cardPlay.Card);
+        await PowerCmd.Apply<TitaniumPower>(choiceContext, base.Owner.Creature, blockGained, base.Owner.Creature, cardPlay.Card);
+        //decimal blockNextTurn = decimal.Ceiling(blockGained / 2);
+        //await CreatureCmd.GainBlock(base.Owner.Creature, blockGained, ValueProp.Move, cardPlay);
+        //await PowerCmd.Apply<BlockNextTurnPower>(choiceContext, base.Owner.Creature, blockNextTurn, base.Owner.Creature, cardPlay.Card);
     }
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(3m);
+        AddKeyword(CardKeyword.Retain);
+        //DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

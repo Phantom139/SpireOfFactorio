@@ -13,7 +13,7 @@ namespace SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 public sealed class WorkForIt : EngineerCard
 {
     public override bool GainsBlock => true;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8m, ValueProp.Move), new DynamicVar("Scrap", 1m)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6m, ValueProp.Move), new DynamicVar("Scrap", 1m)];
     protected override IEnumerable<IHoverTip> ExtraHoverTips
     {
         get
@@ -33,7 +33,7 @@ public sealed class WorkForIt : EngineerCard
         var scrap = CustomResources<Scrap>.Get(
             Owner.PlayerCombatState!);
         scrap.ModifyAmount(DynamicVars["Scrap"].IntValue);
-        await Logistics.CreateInHand(Owner, 1, CombatState, Owner, IsUpgraded);
+        await Logistics.CreateInHand(Owner, 1, CombatState, Owner, false);
     }
 
     protected override void OnUpgrade()

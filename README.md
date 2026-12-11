@@ -52,12 +52,68 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 	* Not sure what I would do for additional Factorio themed events, but it's a possibility  
 
 ### Changelog (Current)
-0.8.81 -> 0.8.82
-* Misc
-  * Raised BaseLib requirement to 3.4.9 
+0.8.82 -> 0.8.83
+* Bugfixes
+  * The Wall construct once again properly gives block to non-wall allied constructs
+	* The adjustment I made a few versions ago to allow non-Engineers to give block to multiplayer constructs broke this by mistake, sorry!	
+  * Fixed the bug preventing block gained by Covering Fire from passing to the constructs as well  
+* New Content
+  * Engineer Cards
+	* Tesla Shot
+	  * 2 Energy (Uncommon) 
+	  * Deal 10 (14) Damage and apply 25 (30) shock to the target. 50% (75%) of the applied damage and shock chains to all other enemies. 
+	* Throwing Team
+	  * 1 Energy, 2 Scrap (Uncommon - Multiplayer Only)
+	  * All players add a random Engineer Grenade card to their hand, it is free to play this turn.
+		* For non-Engineer players, the card will exhaust after played.
+	  * Upgrade: The generated card is also upgraded 
+	* Arc Charge
+	  * 1 Energy, 1 Scrap (Uncommon)
+	  * Deal 10 (12) Damage and apply 20 (25) shock to the target. 33% (50%) of the applied damage and shock chains to all other enemies.
+	* Minefield
+	  * 1 Energy, 2 (1) Scrap (Uncommon)
+	  * Gain 10 (15) Landmines
+	  * Landmines: Whenever an enemy hits you, the mine explodes, dealing damage equal to the stack count. All stacks are then lost. 
+* Balance
+  * Nerf: Work For It
+	* Block gain reduced from 8 (11) to 6 (9)
+	* The upgraded version no longer gives Logistics+
+	* NOTE: This card is still really powerful for an early-game grab, and with Convey still feeling weaker with less benefits, I think its time to pull back on this one a little bit.
+  * Buff: Convey
+	* Block gain increased from 7 (10) to 8 (11)
+	* The upgraded version now gives Logistics+
+	* NOTE: A small buff here to give Convey the original value from Work For It. Also I switched Convey to be the primary source of Logistics+ for Engineer (It makes more sense)
+  * Nerf: Grenade Toss
+	* No longer applies Shock
+	* NOTE: This time around I want to tune Shock a little more since it feels like most of our runs are relying on these "one-off" stun chances when Shock is meant to be a reward to build around instead of small hits.
+  * Nerf: Flashbang Grenade
+	* Shock reduced from 15 (20) to 10 (15)
+	* NOTE: Similar to the above, Shock is now going to be focused primarily around the tesla based cards.
+  * Nerf: Slow Grenade
+	* Shock reduced from 10 (15) to 5 (10)
+	* NOTE: Same as above.
+  * Nerf: Electric Furnace
+	* Scrap gain reduced from 4 (7) to 3 (5)
+	* NOTE: This card was leading to some hilariously broken scrap shield and scrap X card interations, this will tame things a little bit.
+  * Nerf / Adjustment: Incinerate
+	* Scorch only now applies to the targeted enemy
+	* NOTE: In a way this was acting more like Overheat without the scorch penalty under one enchantment, this will tune it back a little bit.
+  * Nerf: Laser Turret
+	* Scorch reduced from 3 > 2 on the base laser turret, and 5 > 3 on the upgraded laser turret
+	* NOTE: Our little six player fiasco with Pinpoint Regimine should be explanation enough :)
+  * Adjustment: Tesla Turret
+	* Damage reduced from 15 (20) to 12 (15)
+	* Shock increased from 25 (35) to 30 (45)
+	* NOTE: This change should make the Tesla Turret more focused on applying Shock and firing off stuns instead of damage.
+	  * For now I'm not going to touch the Artillery Turret, but I may do so in the next version if I think there needs to be some more shock distinction. 
+  * Adjustment: Pallisades
+	* New Behavior: Gain X Titanium, Exhaust.
+	  * This is still an X-Scrap cost card 
+	* New Upgrade Behavior: Add Retain
+	* NOTE: I don't think I ever saw anyone take this card even though its a very powerful block card. This should make it a bit more enticing when played at the right moment.
 * UI
-  * Adjusted the scrap icon on cards to use the larger resolution image so it appears clearer 
-  * Adjusted the Scrap Counter UI to use the built in BaseLib tools rather than the older custom version I had before 
+  * Switched the remaining power icons (Except Complex Recipe) over to the new icon style
+	* Complex recipe will remain as so for now :)
 
 =====
 ## Known Bugs

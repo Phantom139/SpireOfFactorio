@@ -121,7 +121,7 @@ public sealed class Engineer : PlaceholderCharacterModel
         await originalTask;
         decimal passedBlockPercent = 75;
         // Only block from cards is passed onto constructs. The Wall's block is unique and has its own implementation to get around this check.
-        if (cardSource == null)
+        if (cardSource == null && props == ValueProp.Unblockable)
         {
             return;
         }

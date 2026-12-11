@@ -11,7 +11,7 @@ namespace SpireOfFactorio.SpireOfFactorioCode.Cards.Engineer;
 public sealed class Convey : EngineerCard
 {
     public override bool GainsBlock => true;
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7m, ValueProp.Move), new CardsVar(2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8m, ValueProp.Move), new CardsVar(2)];
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromCard<Logistics>()];
 
@@ -23,7 +23,7 @@ public sealed class Convey : EngineerCard
     {
         await CreatureCmd.TriggerAnim(base.Owner.Creature, "Cast", base.Owner.Character.CastAnimDelay);
         await CreatureCmd.GainBlock(base.Owner.Creature, DynamicVars.Block, cardPlay);
-        await Logistics.CreateInHand(Owner, DynamicVars.Cards.IntValue, CombatState, Owner);
+        await Logistics.CreateInHand(Owner, DynamicVars.Cards.IntValue, CombatState, Owner, IsUpgraded);
     }
 
     protected override void OnUpgrade()

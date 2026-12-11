@@ -67,8 +67,20 @@ public sealed class Wall : CustomConstructModel
 
         foreach (Creature item in tList)
         {
-            decimal outBlock = decimal.Ceiling(block.BaseValue * OverclockPercent());
-            await CreatureCmd.GainBlock(item, context.FinalBlock, ValueProp.Move, null, true);
+            // We use Unblockable here as a "flag" for the GainBlock hook
+            await CreatureCmd.GainBlock(item, context.FinalBlock, ValueProp.Unblockable, null, true);
+            // Check for constructs
+            foreach (Creature petItem in item.Pets)
+            {
+                if (petItem.Monster is ConstructModel constructItem)
+                {
+                    if (!(constructItem is Wall || constructItem is Wall_Upgraded))
+                    {
+                        // We use Unblockable here as a "flag" for the GainBlock hook
+                        await CreatureCmd.GainBlock(petItem, context.FinalBlock, ValueProp.Unblockable, null, true);
+                    }
+                }
+            }
         }
         await ConstructHooks.OnConstructPerformedTask(choiceContext, construct, construct.PetOwner);
     }
