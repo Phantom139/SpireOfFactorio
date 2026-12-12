@@ -36,8 +36,7 @@ public sealed class Pallisades : EngineerCard
             return;
         }
         int xValue = scrapCost.ResolveXValue();
-        decimal blockGained = xValue * DynamicVars.Block.BaseValue;
-        await PowerCmd.Apply<TitaniumPower>(choiceContext, base.Owner.Creature, blockGained, base.Owner.Creature, cardPlay.Card);
+        await PowerCmd.Apply<TitaniumPower>(choiceContext, base.Owner.Creature, xValue, base.Owner.Creature, cardPlay.Card);
         //decimal blockNextTurn = decimal.Ceiling(blockGained / 2);
         //await CreatureCmd.GainBlock(base.Owner.Creature, blockGained, ValueProp.Move, cardPlay);
         //await PowerCmd.Apply<BlockNextTurnPower>(choiceContext, base.Owner.Creature, blockNextTurn, base.Owner.Creature, cardPlay.Card);
