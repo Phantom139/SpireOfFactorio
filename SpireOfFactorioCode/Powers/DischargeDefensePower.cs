@@ -25,9 +25,9 @@ public sealed class DischargeDefensePower : SpireOfFactorioPower
         {
             return;
         }
-        if (target == base.Owner)
+        if (target == Owner && dealer != Owner)
         {
-            if (result.TotalDamage > 0)
+            if (result.BlockedDamage > 0 || result.UnblockedDamage > 0 || result.TotalDamage > 0)
             {
                 await PowerCmd.Apply<ShockPower>(choiceContext, dealer, base.Amount, target, null);
             }

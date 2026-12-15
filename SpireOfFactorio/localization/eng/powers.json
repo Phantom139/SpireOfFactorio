@@ -84,6 +84,6 @@
   "SPIREOFFACTORIO-FACTORY_FLOOR_UPGRADED_POWER.description": "Whenever you spend {singleScrapIcon}, add a [green]Logistics+[/green] to your hand.",
   "SPIREOFFACTORIO-FACTORY_FLOOR_UPGRADED_POWER.smartDescription": "Whenever you spend {singleScrapIcon}, add a [green]Logistics+[/green] to your hand.",
   "SPIREOFFACTORIO-LANDMINES_POWER.title": "Landmines",
-  "SPIREOFFACTORIO-LANDMINES_POWER.description": "Whenever an enemy hits you, inflict damage on that enemy, then lose all stacks of this buff.",
-  "SPIREOFFACTORIO-LANDMINES_POWER.smartDescription": "Whenever an enemy hits you, deal {Amount} damage to that enemy, then lose all stacks of this buff."
+  "SPIREOFFACTORIO-LANDMINES_POWER.description": "Whenever an enemy hits you, inflict damage on that enemy, then lose half the stacks of this buff.",
+  "SPIREOFFACTORIO-LANDMINES_POWER.smartDescription": "Whenever an enemy hits you, deal {Amount} damage to that enemy, then lose half the stacks of this buff."
 }

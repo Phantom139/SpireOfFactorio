@@ -28,14 +28,23 @@ public sealed class LandminesPower : SpireOfFactorioPower
         {
             return;
         }
-        if (target == base.Owner && dealer != Owner)
+        if (target == Owner && dealer != Owner)
         {
-            if (result.TotalDamage > 0)
+            if (result.BlockedDamage > 0 || result.UnblockedDamage > 0 || result.TotalDamage > 0)
             {
                 Flash();
                 NCombatRoom.Instance?.CombatVfxContainer.AddChildSafely(NFireSmokePuffVfx.Create(dealer));
                 await CreatureCmd.Damage(choiceContext, dealer, base.Amount, ValueProp.Unpowered | ValueProp.SkipHurtAnim, base.Owner, null, null);
-                await PowerCmd.Remove(this);
+                //await PowerCmd.Remove(this);
+                if (Amount <= 1)
+                {
+                    await PowerCmd.Remove(this);
+                }
+                else
+                {
+                    decimal offset = -decimal.Floor(Amount * 0.5m);
+                    await PowerCmd.ModifyAmount(choiceContext, this, offset, Owner, null);
+                }
             }
         }
     }

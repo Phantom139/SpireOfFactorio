@@ -52,9 +52,12 @@ General gist, yes I know there are a few Factorio themed mods already out there,
 	* Not sure what I would do for additional Factorio themed events, but it's a possibility  
 
 ### Changelog (Current)
-0.8.83 -> 0.8.84
-* Bugfixes
-  * Fixed the error in Pallisades preventing it from being played 
+0.8.84 -> 0.8.85
+* Misc
+  * Raised minimum BaseLib requirement to 3.4.10 
+* Balance
+  * Minefield / Landmines
+	* Now, when the power activates only half of the stacks are lost instead of all stacks.
 
 =====
 ## Known Bugs

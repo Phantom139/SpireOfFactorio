@@ -1,4 +1,8 @@
 ## Version History
+0.8.83 -> 0.8.84
+* Bugfixes
+  * Fixed the error in Pallisades preventing it from being played 
+
 0.8.82 -> 0.8.83
 * Bugfixes
   * The Wall construct once again properly gives block to non-wall allied constructs
